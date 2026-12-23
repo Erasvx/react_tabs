@@ -18,8 +18,15 @@ export const App = () => {
     setTab(singleTab.id);
   };
 
+  const selectedTab = tabs.find(singleTab => {
+    return singleTab.id === tab;
+  });
+
+  const choosenTab = selectedTab ?? tabs[0];
+
   return (
     <div className="section">
+      <h1 className="title">Selected tab is {choosenTab.title}</h1>
       <Tabs tabs={tabs} selectedTabId={tab} onTabSelected={selectTab} />
     </div>
   );

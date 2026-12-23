@@ -19,8 +19,6 @@ export const Tabs = ({ tabs, selectedTabId, onTabSelected }: Props) => {
 
   return (
     <>
-      <h1 className="title">Selected tab is {choosenTab.title}</h1>
-
       <div data-cy="TabsComponent">
         <div className="tabs is-boxed">
           <ul>
@@ -28,7 +26,7 @@ export const Tabs = ({ tabs, selectedTabId, onTabSelected }: Props) => {
               return (
                 <li
                   key={tab.id}
-                  className={selectedTabId === tab.id ? 'is-active' : ''}
+                  className={choosenTab.id === tab.id ? 'is-active' : ''}
                   data-cy="Tab"
                 >
                   <a

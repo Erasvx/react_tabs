@@ -11,35 +11,47 @@ type Props = {
 };
 
 export const Tabs = ({ tabs, selectedTabId, onTabSelected }: Props) => {
-  let findedTab = tabs.find(tab => {
+  const findedTab = tabs.find(tab => {
     return tab.id === selectedTabId;
   });
 
-  if (!findedTab) {
-    findedTab = tabs[0];
-  }
+  const choosenTab = findedTab ?? tabs[0];
 
   return (
     <>
-      <ul>
-        {tabs.map(tab => {
-          return (
-            <li
-              key={tab.id}
-              className={selectedTabId === tab.id ? 'is-active' : ''}
-              data-cy="Tab"
-            >
-              <a
-                href={`#${tab.id}`}
-                data-cy="TabLink"
-                onClick={() => onTabSelected(tab)}
-              >
-                {tab.title}
-              </a>
-            </li>
-          );
-        })}
-      </ul>
+      <h1 className="title">Selected tab is {choosenTab.title}</h1>
+
+      <div data-cy="TabsComponent">
+        <div className="tabs is-boxed">
+          <ul>
+            {tabs.map(tab => {
+              return (
+                <li
+                  key={tab.id}
+                  className={selectedTabId === tab.id ? 'is-active' : ''}
+                  data-cy="Tab"
+                >
+                  <a
+                    href={`#${tab.id}`}
+                    data-cy="TabLink"
+                    onClick={() => {
+                      if (tab.id !== selectedTabId) {
+                        onTabSelected(tab);
+                      }
+                    }}
+                  >
+                    {tab.title}
+                  </a>
+                </li>
+              );
+            })}
+          </ul>
+        </div>
+
+        <div className="block" data-cy="TabContent">
+          {choosenTab.content}
+        </div>
+      </div>
     </>
   );
 };

@@ -15,32 +15,12 @@ export const App = () => {
   const [tab, setTab] = useState(tabs[0].id);
 
   const selectTab = (singleTab: Tab) => {
-    if (singleTab.id !== tab) {
-      setTab(singleTab.id);
-    }
+    setTab(singleTab.id);
   };
-
-  const selectedTab = tabs.find(singleTab => {
-    return singleTab.id === tab;
-  });
-
-  if (!selectedTab) {
-    return tabs[0];
-  }
 
   return (
     <div className="section">
-      <h1 className="title">Selected tab is {selectedTab.title}</h1>
-
-      <div data-cy="TabsComponent">
-        <div className="tabs is-boxed">
-          <Tabs tabs={tabs} selectedTabId={tab} onTabSelected={selectTab} />
-        </div>
-
-        <div className="block" data-cy="TabContent">
-          {selectedTab.content}
-        </div>
-      </div>
+      <Tabs tabs={tabs} selectedTabId={tab} onTabSelected={selectTab} />
     </div>
   );
 };
